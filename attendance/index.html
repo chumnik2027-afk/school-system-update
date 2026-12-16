@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ប្រព័ន្ធគ្រប់គ្រងវត្តមានមន្ត្រីរាជការ និងបុគ្គលិកអប់រំ — សាលាបឋមសិក្សា ជំនីក</title>
+  <link rel="icon" type="image/png" href="app_icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top App Bar (Hidden on Print) -->
+  <header class="app-header no-print">
+    <div class="header-left">
+      <img src="app_icon.png" alt="សាលាបឋមសិក្សា ជំនីក" class="school-logo-img" />
+      <div>
+        <h1 class="app-title" id="topSchoolTitle">ប្រព័ន្ធគ្រប់គ្រងវត្តមានមន្ត្រី និងបុគ្គលិកអប់រំ</h1>
+        <p class="app-subtitle" id="topSchoolSubtitle">សាលាបឋមសិក្សា ជំនីក • កម្រងពាមមង្គលបូរី • ស្រុកព្រៃកប្បាស (ដំណើរការ Offline ១០០%)</p>
+        <p class="app-author-line">រៀបរៀងដោយ៖ <strong>លោកគ្រូ ណាន់ សុខហេង</strong></p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Workspace Shell: Left Sidebar + Main Content -->
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar (Hidden on Print) -->
+    <aside class="sidebar-nav no-print" aria-label="ម៉ឺនុយមុខងារ">
+      <div class="sidebar-header">
+        <span class="sidebar-kicker">ម៉ឺនុយគ្រប់គ្រង</span>
+        <span class="sidebar-badge">៨ ផ្នែក</span>
+      </div>
+      <nav class="tab-nav" id="tabNav">
+        <button class="tab-btn active" data-tab="daily">
+          <span class="tab-icon" aria-hidden="true">📅</span>
+          <span class="tab-label">១. វត្តមានប្រចាំថ្ងៃ</span>
+        </button>
+        <button class="tab-btn" data-tab="weekly">
+          <span class="tab-icon" aria-hidden="true">📆</span>
+          <span class="tab-label">២. របាយការណ៍ប្រចាំសប្តាហ៍</span>
+        </button>
+        <button class="tab-btn" data-tab="monthly">
+          <span class="tab-icon" aria-hidden="true">📊</span>
+          <span class="tab-label">៣. របាយការណ៍ប្រចាំខែ</span>
+        </button>
+        <button class="tab-btn" data-tab="annual">
+          <span class="tab-icon" aria-hidden="true">📈</span>
+          <span class="tab-label">៤. សរុបប្រចាំឆ្នាំ</span>
+        </button>
+        <button class="tab-btn" data-tab="principal">
+          <span class="tab-icon" aria-hidden="true">🏛️</span>
+          <span class="tab-label">៥. ទំព័រនាយកសាលា</span>
+        </button>
+        <button class="tab-btn" data-tab="staff">
+          <span class="tab-icon" aria-hidden="true">👥</span>
+          <span class="tab-label">៦. បញ្ជីឈ្មោះបុគ្គលិក</span>
+        </button>
+        <button class="tab-btn" data-tab="settings">
+          <span class="tab-icon" aria-hidden="true">⚙️</span>
+          <span class="tab-label">៧. ការកំណត់សាលា</span>
+        </button>
+        <button class="tab-btn" data-tab="cover">
+          <span class="tab-icon" aria-hidden="true">📘</span>
+          <span class="tab-label">៨. ក្របសៀវភៅ</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-container">
+    <!-- TAB 1: DAILY ATTENDANCE -->
+    <section id="tab-daily" class="tab-panel active">
+      <div class="control-card no-print">
+        <div class="control-row">
+          <div class="field-group">
+            <label for="dailyDate">កាលបរិច្ឆេទ</label>
+            <input type="date" id="dailyDate" />
+          </div>
+          <div class="field-group">
+            <label for="dailyWeek">សប្តាហ៍ទី (សម្រាប់បញ្ជី)</label>
+            <select id="dailyWeek">
+              <option value="1">សប្តាហ៍ទី ១</option>
+              <option value="2">សប្តាហ៍ទី ២</option>
+              <option value="3">សប្តាហ៍ទី ៣</option>
+              <option value="4">សប្តាហ៍ទី ៤</option>
+              <option value="5">សប្តាហ៍ទី ៥</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="dailyScope">មុខសញ្ញាក្នុងតារាង</label>
+            <select id="dailyScope">
+              <option value="teachers" selected>តែគ្រូបង្រៀន និងនាយករង (៩ នាក់)</option>
+              <option value="all">មន្ត្រី និងបុគ្គលិកទាំងអស់ (១០ នាក់)</option>
+              <option value="principal">តែនាយកសាលា (១ នាក់)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="dailyMode">ទម្រង់បង្ហាញ</label>
+            <select id="dailyMode">
+              <option value="edit">បញ្ចូលទិន្នន័យប្រចាំថ្ងៃ</option>
+              <option value="print_blank">ទម្រង់បោះពុម្ពសម្រាប់ស៊ីញ៉េ (១ ថ្ងៃ)</option>
+              <option value="print_filled">ទម្រង់បោះពុម្ពមានទិន្នន័យ (១ ថ្ងៃ)</option>
+              <option value="month_blank">បោះពុម្ពពេញ ១ ខែ (ថ្ងៃ + សប្តាហ៍ + ខែ — សម្រាប់ស៊ីញ៉េ)</option>
+              <option value="month_filled">បោះពុម្ពពេញ ១ ខែ (ថ្ងៃ + សប្តាហ៍ + ខែ — មានទិន្នន័យ)</option>
+            </select>
+          </div>
+          <div class="field-group checkbox-group hidden" id="dailyIncludeWeeklyWrap">
+            <label><input type="checkbox" id="dailyIncludeWeekly" checked /> បញ្ចូលរបាយការណ៍សប្តាហ៍ (ចុងសប្តាហ៍នីមួយៗ)</label>
+          </div>
+          <div class="field-group checkbox-group hidden" id="dailyIncludeMonthlyWrap">
+            <label><input type="checkbox" id="dailyIncludeMonthly" checked /> បញ្ចូលរបាយការណ៍ប្រចាំខែ (ចុងខែ)</label>
+          </div>
+          <div class="field-group checkbox-group hidden" id="dailyIncludeCoverWrap">
+            <label><input type="checkbox" id="dailyIncludeCover" /> បញ្ចូលក្របសៀវភៅនៅទំព័រទី ១</label>
+          </div>
+          <div class="field-group hidden" id="dailyPackFmtWrap">
+            <label for="dailyPackMonthlyFmt">ទម្រង់របាយការណ៍ប្រចាំខែ (ចុងខែ)</label>
+            <select id="dailyPackMonthlyFmt">
+              <option value="detailed5w">លម្អិត ៥ សប្តាហ៍ (មច្ប / អច្ប)</option>
+              <option value="summary">សង្ខេបប្រចាំខែ</option>
+              <option value="both">ទាំងពីរ (សង្ខេប + ៥ សប្តាហ៍)</option>
+            </select>
+          </div>
+          <div class="field-group checkbox-group hidden" id="dailySkipSunWrap">
+            <label><input type="checkbox" id="dailySkipSun" checked /> រំលងថ្ងៃអាទិត្យ</label>
+          </div>
+          <div class="field-group checkbox-group hidden" id="dailySkipHolidaysWrap">
+            <label><input type="checkbox" id="dailySkipHolidays" checked /> ដកថ្ងៃបុណ្យជាតិ / ក្រសួង</label>
+          </div>
+        </div>
+        <div id="dailyPackSummary" class="pack-summary hidden"></div>
+        <div class="control-actions">
+          <div class="quick-stats" id="dailyQuickStats"></div>
+          <div class="btn-group">
+            <button class="btn btn-success" id="btnAllPresent">✓ កំណត់ទាំងអស់មកធ្វើការ</button>
+            <button class="btn btn-warning" id="btnClearDay">↺ សម្អាតថ្ងៃនេះ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Daily Editor (Hidden on print if blank/filled mode) -->
+      <div id="dailyEditorWrap" class="card no-print"></div>
+
+      <!-- Printable Official Daily Sheet -->
+      <div id="dailyPrintSheet" class="official-sheet"></div>
+    </section>
+
+    <!-- TAB 2: WEEKLY REPORT -->
+    <section id="tab-weekly" class="tab-panel">
+      <div class="control-card no-print">
+        <div class="control-row">
+          <div class="field-group">
+            <label for="weeklyYear">ឆ្នាំ</label>
+            <input type="number" id="weeklyYear" min="2020" max="2040" />
+          </div>
+          <div class="field-group">
+            <label for="weeklyMonth">ខែ</label>
+            <select id="weeklyMonth"></select>
+          </div>
+          <div class="field-group">
+            <label for="weeklyNumber">សប្តាហ៍ទី</label>
+            <select id="weeklyNumber">
+              <option value="1">សប្តាហ៍ទី ១</option>
+              <option value="2">សប្តាហ៍ទី ២</option>
+              <option value="3">សប្តាហ៍ទី ៣</option>
+              <option value="4">សប្តាហ៍ទី ៤</option>
+              <option value="5">សប្តាហ៍ទី ៥</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="weeklyScope">មុខសញ្ញា</label>
+            <select id="weeklyScope">
+              <option value="teachers" selected>គ្រូបង្រៀន និងនាយករង</option>
+              <option value="all">ទាំងអស់ (រួមទាំងនាយកសាលា)</option>
+              <option value="principal">តែនាយកសាលា</option>
+            </select>
+          </div>
+        </div>
+        <p class="hint-text">ℹ️ តារាងប្រចាំសប្តាហ៍បូកសរុបស្វ័យប្រវត្តិពីទិន្នន័យប្រចាំថ្ងៃនៃសប្តាហ៍ដែលបានជ្រើសរើស។ លោកអ្នកអាចកែបន្ថែមត្រង់ជួរឈរ «វិធានការ» ឬ «ផ្សេងៗ» នៅខាងក្រោមបាន។</p>
+      </div>
+      <div id="weeklySheet" class="official-sheet"></div>
+    </section>
+
+    <!-- TAB 3: MONTHLY REPORT -->
+    <section id="tab-monthly" class="tab-panel">
+      <div class="control-card no-print">
+        <div class="control-row">
+          <div class="field-group">
+            <label for="monthlyYear">ឆ្នាំ</label>
+            <input type="number" id="monthlyYear" min="2020" max="2040" />
+          </div>
+          <div class="field-group">
+            <label for="monthlyMonth">ខែ</label>
+            <select id="monthlyMonth"></select>
+          </div>
+          <div class="field-group">
+            <label for="monthlyFormat">ទម្រង់របាយការណ៍</label>
+            <select id="monthlyFormat">
+              <option value="detailed5w">ទម្រង់លម្អិត ៥ សប្តាហ៍ (មច្ប / អច្ប)</option>
+              <option value="summary">ទម្រង់សង្ខេបប្រចាំខែ</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="monthlyScope">មុខសញ្ញា</label>
+            <select id="monthlyScope">
+              <option value="teachers" selected>គ្រូបង្រៀន និងនាយករង</option>
+              <option value="all">ទាំងអស់ (រួមទាំងនាយកសាលា)</option>
+              <option value="principal">តែនាយកសាលា</option>
+            </select>
+          </div>
+        </div>
+        <p class="hint-text">ℹ️ ទិន្នន័យទាំងអស់គណនាស្វ័យប្រវត្តិពីការកត់ត្រាប្រចាំថ្ងៃក្នុងខែដែលបានជ្រើសរើស។</p>
+      </div>
+      <div id="monthlySheet" class="official-sheet"></div>
+    </section>
+
+    <!-- TAB 4: ANNUAL REPORT -->
+    <section id="tab-annual" class="tab-panel">
+      <div class="control-card no-print">
+        <div class="control-row">
+          <div class="field-group">
+            <label for="annualYear">ឆ្នាំ</label>
+            <input type="number" id="annualYear" min="2020" max="2040" />
+          </div>
+          <div class="field-group">
+            <label for="annualScope">មុខសញ្ញា</label>
+            <select id="annualScope">
+              <option value="all">ទាំងអស់ (រួមទាំងនាយកសាលា)</option>
+              <option value="teachers">គ្រូបង្រៀន និងនាយករង</option>
+              <option value="principal">តែនាយកសាលា</option>
+            </select>
+          </div>
+        </div>
+        <p class="hint-text">ℹ️ តារាងប្រចាំឆ្នាំបូកសរុបចំនួនអវត្តមានមានច្បាប់ (មច្ប), គ្មានច្បាប់ (អច្ប) និងមកយឺត/ចេញមុន (មយ/ចម) ពេញ ១២ ខែស្វ័យប្រវត្តិ។ (ណែនាំឱ្យបោះពុម្ពជាទម្រង់ Landscape A4)</p>
+      </div>
+      <div id="annualSheet" class="official-sheet"></div>
+    </section>
+
+    <!-- TAB 5: PRINCIPAL ONLY -->
+    <section id="tab-principal" class="tab-panel">
+      <div class="control-card no-print">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+          <div>
+            <h2 class="section-heading" style="margin:0;">ទំព័រវត្តមាន និងរបាយការណ៍នាយកសាលា (តែម្នាក់ឯង)</h2>
+            <p class="hint-text" style="margin:2px 0 0;">បង្ហាញ និងបោះពុម្ពដាច់ដោយឡែកសម្រាប់តែលោកនាយកសាលា (ទិន្នន័យតភ្ជាប់ដោយស្វ័យប្រវត្តិជាមួយប្រព័ន្ធទាំងមូល)</p>
+          </div>
+          <div class="subtab-bar" id="principalSubtabs">
+            <button type="button" class="subtab-btn active" data-pview="daily">ប្រចាំថ្ងៃ</button>
+            <button type="button" class="subtab-btn" data-pview="weekly">ប្រចាំសប្តាហ៍</button>
+            <button type="button" class="subtab-btn" data-pview="monthly_summary">ប្រចាំខែ (សង្ខេប)</button>
+            <button type="button" class="subtab-btn" data-pview="monthly_5w">ប្រចាំខែ (៥ សប្តាហ៍)</button>
+            <button type="button" class="subtab-btn" data-pview="annual">ប្រចាំឆ្នាំ</button>
+          </div>
+        </div>
+
+        <div class="control-row" id="principalControlsRow">
+          <div class="field-group pctrl-daily">
+            <label for="pDailyDate">កាលបរិច្ឆេទ</label>
+            <input type="date" id="pDailyDate" />
+          </div>
+          <div class="field-group pctrl-year hidden">
+            <label for="pYear">ឆ្នាំ</label>
+            <input type="number" id="pYear" min="2020" max="2040" />
+          </div>
+          <div class="field-group pctrl-month hidden">
+            <label for="pMonth">ខែ</label>
+            <select id="pMonth"></select>
+          </div>
+          <div class="field-group pctrl-week">
+            <label for="pWeek">សប្តាហ៍ទី</label>
+            <select id="pWeek">
+              <option value="1">សប្តាហ៍ទី ១</option>
+              <option value="2">សប្តាហ៍ទី ២</option>
+              <option value="3">សប្តាហ៍ទី ៣</option>
+              <option value="4">សប្តាហ៍ទី ៤</option>
+              <option value="5">សប្តាហ៍ទី ៥</option>
+            </select>
+          </div>
+          <div class="field-group pctrl-daily">
+            <label for="pDailyMode">ទម្រង់បង្ហាញ</label>
+            <select id="pDailyMode">
+              <option value="edit">បញ្ចូលទិន្នន័យប្រចាំថ្ងៃ</option>
+              <option value="print_blank">ទម្រង់បោះពុម្ពសម្រាប់ស៊ីញ៉េ (១ ថ្ងៃ)</option>
+              <option value="print_filled">ទម្រង់បោះពុម្ពមានទិន្នន័យ (១ ថ្ងៃ)</option>
+              <option value="month_blank">បោះពុម្ពពេញ ១ ខែ (ថ្ងៃ + សប្តាហ៍ + ខែ — សម្រាប់ស៊ីញ៉េ)</option>
+              <option value="month_filled">បោះពុម្ពពេញ ១ ខែ (ថ្ងៃ + សប្តាហ៍ + ខែ — មានទិន្នន័យ)</option>
+            </select>
+          </div>
+          <div class="field-group checkbox-group hidden" id="pIncludeWeeklyWrap">
+            <label><input type="checkbox" id="pIncludeWeekly" checked /> បញ្ចូលរបាយការណ៍សប្តាហ៍ (ចុងសប្តាហ៍នីមួយៗ)</label>
+          </div>
+          <div class="field-group checkbox-group hidden" id="pIncludeMonthlyWrap">
+            <label><input type="checkbox" id="pIncludeMonthly" checked /> បញ្ចូលរបាយការណ៍ប្រចាំខែ (ចុងខែ)</label>
+          </div>
+          <div class="field-group checkbox-group hidden" id="pIncludeCoverWrap">
+            <label><input type="checkbox" id="pIncludeCover" /> បញ្ចូលក្របសៀវភៅនៅទំព័រទី ១</label>
+          </div>
+          <div class="field-group hidden" id="pPackFmtWrap">
+            <label for="pPackMonthlyFmt">ទម្រង់របាយការណ៍ប្រចាំខែ (ចុងខែ)</label>
+            <select id="pPackMonthlyFmt">
+              <option value="detailed5w">លម្អិត ៥ សប្តាហ៍ (មច្ប / អច្ប)</option>
+              <option value="summary">សង្ខេបប្រចាំខែ</option>
+              <option value="both">ទាំងពីរ (សង្ខេប + ៥ សប្តាហ៍)</option>
+            </select>
+          </div>
+          <div class="field-group checkbox-group hidden" id="pSkipSunWrap">
+            <label><input type="checkbox" id="pSkipSun" checked /> រំលងថ្ងៃអាទិត្យ</label>
+          </div>
+          <div class="field-group checkbox-group hidden" id="pSkipHolidaysWrap">
+            <label><input type="checkbox" id="pSkipHolidays" checked /> ដកថ្ងៃបុណ្យជាតិ / ក្រសួង</label>
+          </div>
+        </div>
+        <div id="pPackSummary" class="pack-summary hidden"></div>
+
+        <div class="control-actions pctrl-daily" id="pDailyActions">
+          <div class="quick-stats" id="pQuickStats"></div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-success" id="btnPrincipalPresent">✓ កំណត់នាយកមកធ្វើការថ្ងៃនេះ</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="principalEditorWrap" class="card no-print"></div>
+      <div id="principalSheet" class="official-sheet"></div>
+    </section>
+
+    <!-- TAB 6: STAFF MANAGEMENT -->
+    <section id="tab-staff" class="tab-panel">
+      <div class="control-card no-print">
+        <div class="control-actions">
+          <div>
+            <h2 class="section-heading">បញ្ជីឈ្មោះមន្ត្រីរាជការ និងបុគ្គលិកអប់រំ</h2>
+            <p class="hint-text">គ្រប់គ្រងទិន្នន័យដើម (កែប្រែ បន្ថែម លុប) — ទិន្នន័យពីទីនេះនឹងភ្ជាប់ទៅគ្រប់តារាងដោយស្វ័យប្រវត្តិ និងគ្មានកំហុសរំកិលជួរដេក។</p>
+          </div>
+          <button class="btn btn-primary" id="btnAddStaff">+ បន្ថែមបុគ្គលិកថ្មី</button>
+        </div>
+      </div>
+
+      <!-- Add / Edit Staff Modal-like inline card -->
+      <div id="staffFormCard" class="card no-print hidden">
+        <h3 id="staffFormTitle">បន្ថែមបុគ្គលិកថ្មី</h3>
+        <form id="staffForm" class="staff-form-grid">
+          <input type="hidden" id="editStaffId" />
+          <div class="field-group">
+            <label for="sfCode">អត្តលេខ (ទុកទទេបើគ្មាន)</label>
+            <input type="text" id="sfCode" placeholder="ឧ. 1822100166" />
+          </div>
+          <div class="field-group">
+            <label for="sfLastName">គោត្តនាម *</label>
+            <input type="text" id="sfLastName" required placeholder="ឧ. ជា" />
+          </div>
+          <div class="field-group">
+            <label for="sfFirstName">នាម *</label>
+            <input type="text" id="sfFirstName" required placeholder="ឧ. ង៉ែត" />
+          </div>
+          <div class="field-group">
+            <label for="sfGender">ភេទ *</label>
+            <select id="sfGender">
+              <option value="ប្រុស">ប្រុស</option>
+              <option value="ស្រី">ស្រី</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="sfDob">ថ្ងៃខែឆ្នាំកំណើត</label>
+            <input type="text" id="sfDob" placeholder="ឧ. ១២/០៥/១៩៨៥" />
+          </div>
+          <div class="field-group">
+            <label for="sfRole">តួនាទី *</label>
+            <input type="text" id="sfRole" required placeholder="ឧ. នាយកសាលា / បង្រៀន" />
+          </div>
+          <div class="field-group">
+            <label for="sfDuty">ភារកិច្ច</label>
+            <input type="text" id="sfDuty" placeholder='ឧ. បង្រៀនទី២"ក"' />
+          </div>
+          <div class="field-group">
+            <label for="sfCategory">ប្រភេទមន្ត្រី *</label>
+            <select id="sfCategory">
+              <option value="ក្របខណ្ឌ">ក្របខណ្ឌ</option>
+              <option value="កិច្ចសន្យា">កិច្ចសន្យា</option>
+              <option value="កិច្ចព្រមព្រៀង">កិច្ចព្រមព្រៀង</option>
+            </select>
+          </div>
+          <div class="field-group checkbox-group">
+            <label><input type="checkbox" id="sfIsPrincipal" /> ជាតួនាទីនាយកសាលា</label>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">💾 រក្សាទុក</button>
+            <button type="button" class="btn btn-outline" id="btnCancelStaff">បោះបង់</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="staffSheet" class="official-sheet"></div>
+    </section>
+
+    <!-- TAB 7: SETTINGS -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="card">
+        <h2 class="section-heading">ការកំណត់ព័ត៌មានសាលា និងទម្រង់រដ្ឋបាល</h2>
+        <form id="settingsForm" class="settings-grid">
+          <div class="field-group">
+            <label for="setDistrict">រដ្ឋបាលស្រុក</label>
+            <input type="text" id="setDistrict" />
+          </div>
+          <div class="field-group">
+            <label for="setCluster">កម្រង</label>
+            <input type="text" id="setCluster" />
+          </div>
+          <div class="field-group">
+            <label for="setSchool">ឈ្មោះសាលា</label>
+            <input type="text" id="setSchool" />
+          </div>
+          <div class="field-group">
+            <label for="setLocation">ទីតាំងចុះកាលបរិច្ឆេទ (សម្រាប់នាយករង និងគ្រូបង្រៀន)</label>
+            <input type="text" id="setLocation" placeholder="ឧ. ជំនីក" />
+          </div>
+          <div class="field-group full-width">
+            <label for="setRefLaw">បន្ទាត់យោងច្បាប់</label>
+            <input type="text" id="setRefLaw" />
+          </div>
+          <div class="field-group">
+            <label for="setBuddhistYear">ពុទ្ធសករាជ (ព.ស.)</label>
+            <input type="text" id="setBuddhistYear" placeholder="ឧ. ២៥៧០" />
+          </div>
+          <div class="field-group">
+            <label for="setPrincipalTitle">តួនាទីហត្ថលេខាខាងស្តាំ (សម្រាប់នាយករង និងគ្រូបង្រៀន)</label>
+            <input type="text" id="setPrincipalTitle" placeholder="ឧ. នាយកសាលា" />
+          </div>
+          <div class="field-group">
+            <label for="setPrincipalName">ឈ្មោះអ្នកចុះហត្ថលេខា (សម្រាប់នាយករង និងគ្រូបង្រៀន)</label>
+            <input type="text" id="setPrincipalName" placeholder="ឧ. ជា ង៉ែត" />
+          </div>
+          <div class="field-group">
+            <label for="setSchoolSigTitle">តួនាទីហត្ថលេខាខាងស្តាំ (សម្រាប់ទិន្នន័យសាលា / នាយកសាលា)</label>
+            <input type="text" id="setSchoolSigTitle" placeholder="ឧ. ប្រធានកម្រង / ប្រធានការិយាល័យអប់រំ..." />
+          </div>
+          <div class="field-group">
+            <label for="setSchoolSigName">ឈ្មោះអ្នកចុះហត្ថលេខា (សម្រាប់ទិន្នន័យសាលា / នាយកសាលា)</label>
+            <input type="text" id="setSchoolSigName" placeholder="ឧ. ឈ្មោះអ្នកចុះហត្ថលេខាថ្មី..." />
+          </div>
+          <div class="field-group">
+            <label for="setSchoolSigLocation">ទីតាំងចុះកាលបរិច្ឆេទ (សម្រាប់ទិន្នន័យសាលា / នាយកសាលា)</label>
+            <input type="text" id="setSchoolSigLocation" placeholder="ឧ. ព្រៃកប្បាស (ទុកទទេប្រើតាមទីតាំងដើម)" />
+          </div>
+          <div class="field-group">
+            <label for="setSchoolSigScope">អនុវត្តហត្ថលេខា និងទីតាំងខាងលើសម្រាប់</label>
+            <select id="setSchoolSigScope">
+              <option value="both">ទាំង «នាយកសាលា» និង «ទាំងអស់ (១០ នាក់)» — មិនប៉ះនាយករង &amp; គ្រូ</option>
+              <option value="principal">តែបញ្ជី «នាយកសាលា» (១ នាក់ / Tab ៥)</option>
+              <option value="all">តែបញ្ជី «មន្ត្រី និងបុគ្គលិកទាំងអស់»</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="setPreparerName">ឈ្មោះអ្នកធ្វើតារាង</label>
+            <input type="text" id="setPreparerName" placeholder="ឧ. ណាន់ សុខហេង" />
+          </div>
+          <div class="form-actions full-width">
+            <button type="submit" class="btn btn-primary">💾 រក្សាទុកការកំណត់</button>
+            <button type="button" class="btn btn-danger" id="btnResetDemo">⚠️ ស្ដារទិន្នន័យដើមរបស់សាលាជំនីកឡើងវិញ</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card" id="signatureStampCard">
+        <h2 class="section-heading">🖋️ ហត្ថលេខា និងត្រាសាលា (បោះពុម្ពលើឯកសារផ្លូវការ)</h2>
+        <p class="hint-text" style="margin-bottom:12px;">
+          បងអាចបញ្ចូលរូបភាព ហត្ថលេខា ឬត្រាសាលា (PNG ឬរូបថតលើក្រដាសស)។ ប្រព័ន្ធនឹងជួយកាត់ផ្ទៃពណ៌សឱ្យថ្លា និងបង្រួមទំហំឱ្យសមស្របដោយស្វ័យប្រវត្តិ (ដំណើរការ Offline ១០០% និងរក្សាទុកក្នុង JSON Backup)។
+        </p>
+
+        <div class="sig-upload-grid">
+          <div class="sig-upload-card">
+            <div class="sig-card-title">✍️ ហត្ថលេខា នាយកសាលា</div>
+            <div class="sig-preview-box" id="prevPrincipalSig"><span class="muted-label">មិនទាន់មានរូបភាព</span></div>
+            <div class="btn-group">
+              <label class="btn btn-primary btn-sm file-label">
+                📤 បញ្ចូលរូប
+                <input type="file" id="inputPrincipalSig" accept="image/*" hidden />
+              </label>
+              <button type="button" class="btn btn-danger btn-sm" id="btnClearPrincipalSig">🗑️ លុប</button>
+            </div>
+          </div>
+
+          <div class="sig-upload-card">
+            <div class="sig-card-title">🔴 ត្រាសាលា (ពណ៌ក្រហម/ខៀវ)</div>
+            <div class="sig-preview-box" id="prevSchoolStamp"><span class="muted-label">មិនទាន់មានរូបភាព</span></div>
+            <div class="btn-group">
+              <label class="btn btn-danger btn-sm file-label">
+                📤 បញ្ចូលត្រា
+                <input type="file" id="inputSchoolStamp" accept="image/*" hidden />
+              </label>
+              <button type="button" class="btn btn-outline btn-sm" id="btnClearSchoolStamp">🗑️ លុប</button>
+            </div>
+          </div>
+
+          <div class="sig-upload-card">
+            <div class="sig-card-title">✒️ ហត្ថលេខា អ្នកធ្វើតារាង</div>
+            <div class="sig-preview-box" id="prevPreparerSig"><span class="muted-label">មិនទាន់មានរូបភាព</span></div>
+            <div class="btn-group">
+              <label class="btn btn-success btn-sm file-label">
+                📤 បញ្ចូលរូប
+                <input type="file" id="inputPreparerSig" accept="image/*" hidden />
+              </label>
+              <button type="button" class="btn btn-outline btn-sm" id="btnClearPreparerSig">🗑️ លុប</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sig-options-row">
+          <label><input type="checkbox" id="chkAutoTransparent" checked /> កាត់ផ្ទៃពណ៌សឱ្យថ្លាស្វ័យប្រវត្តិពេលបញ្ចូលរូប</label>
+          <label><input type="checkbox" id="chkShowSigStamp" checked /> បង្ហាញហត្ថលេខា និងត្រាលើឯកសារ</label>
+          <label><input type="checkbox" id="chkSigOnBlank" checked /> បង្ហាញលើទម្រង់ទទេ (សម្រាប់ស៊ីញ៉េ) ផងដែរ</label>
+          <label><input type="checkbox" id="chkStampOnSchoolSig" /> បង្ហាញផងដែរពេលប្តូរអ្នកស៊ីញ៉េផ្សេង (ឧ. ប្រធានកម្រង/ការិយាល័យអប់រំ)</label>
+        </div>
+
+        <div class="sig-sliders-row">
+          <div class="field-group">
+            <label for="rangeStampSize">ទំហំត្រាសាលា៖ <strong id="lblStampSize">104px</strong></label>
+            <input type="range" id="rangeStampSize" min="56" max="180" step="2" value="104" />
+          </div>
+          <div class="field-group">
+            <label for="rangeStampX">ត្រាសាលា (ឆ្វេង ↔ ស្តាំ)៖ <strong id="lblStampX">16%</strong></label>
+            <input type="range" id="rangeStampX" min="0" max="80" step="1" value="16" />
+          </div>
+          <div class="field-group">
+            <label for="rangeStampY">ត្រាសាលា (លើ ↕ ក្រោម)៖ <strong id="lblStampY">52%</strong></label>
+            <input type="range" id="rangeStampY" min="10" max="90" step="1" value="52" />
+          </div>
+          <div class="field-group">
+            <label for="rangeSigSize">ទំហំហត្ថលេខា៖ <strong id="lblSigSize">54px</strong></label>
+            <input type="range" id="rangeSigSize" min="32" max="92" step="2" value="54" />
+          </div>
+          <div class="field-group">
+            <label for="rangeSigX">ហត្ថលេខា (ឆ្វេង ↔ ស្តាំ)៖ <strong id="lblSigX">0px</strong></label>
+            <input type="range" id="rangeSigX" min="-60" max="60" step="2" value="0" />
+          </div>
+          <div class="field-group">
+            <label for="rangeSigY">ហត្ថលេខា (លើ ↕ ក្រោម)៖ <strong id="lblSigY">2px</strong></label>
+            <input type="range" id="rangeSigY" min="-26" max="26" step="1" value="2" />
+          </div>
+        </div>
+
+        <div class="sig-name-style-box">
+          <div class="sig-card-title" style="margin-bottom:8px;">🏷️ រចនាបថ និងទីតាំង «ឈ្មោះនាយកសាលា»</div>
+          <div class="control-row">
+            <div class="field-group">
+              <label for="selNamePosition">ទីតាំងឈ្មោះ</label>
+              <select id="selNamePosition">
+                <option value="beside">នៅខាងស្តាំហត្ថលេខា និងត្រា (ដូចគំរូ)</option>
+                <option value="below">នៅខាងក្រោមកណ្តាល</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="selNameFont">ពុម្ពអក្សរ (Font)</label>
+              <select id="selNameFont">
+                <option value="'Khmer OS Siemreap', 'Khmer OS Battambang', sans-serif">Khmer OS Siemreap (ស្តង់ដារ)</option>
+                <option value="'Khmer OS Muol Light', 'Khmer OS Muol', serif">Khmer OS Muol Light (អក្សរមូល)</option>
+                <option value="'Khmer OS Battambang', 'Khmer OS Siemreap', sans-serif">Khmer OS Battambang (បាត់ដំបង)</option>
+                <option value="'Khmer OS Content', 'Khmer OS Siemreap', sans-serif">Khmer OS Content (ខនធិន)</option>
+                <option value="'Khmer OS Freehand', 'Khmer OS Siemreap', cursive">Khmer OS Freehand (សរសេរដៃ)</option>
+                <option value="'Khmer OS Bokor', 'Khmer OS Muol Light', serif">Khmer OS Bokor (បូកគោ)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="inpNameColor">ពណ៌អក្សរឈ្មោះ</label>
+              <div class="color-picker-row">
+                <input type="color" id="inpNameColor" value="#0f172a" title="រើសពណ៌ឈ្មោះ" />
+                <button type="button" class="color-swatch" data-name-color="#0f172a" style="background:#0f172a;" title="ខ្មៅ"></button>
+                <button type="button" class="color-swatch" data-name-color="#1e40af" style="background:#1e40af;" title="ខៀវចាស់"></button>
+                <button type="button" class="color-swatch" data-name-color="#2563eb" style="background:#2563eb;" title="ខៀវប៊ិច"></button>
+                <button type="button" class="color-swatch" data-name-color="#b91c1c" style="background:#b91c1c;" title="ក្រហម"></button>
+                <button type="button" class="color-swatch" data-name-color="#15803d" style="background:#15803d;" title="បៃតង"></button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="rangeNameSize">ទំហំអក្សរឈ្មោះ៖ <strong id="lblNameSize">13.5px</strong></label>
+              <input type="range" id="rangeNameSize" min="10" max="24" step="0.5" value="13.5" />
+            </div>
+            <div class="field-group">
+              <label for="rangeNameX">រំកិលឈ្មោះ (ឆ្វេង ↔ ស្តាំ)៖ <strong id="lblNameX">0px</strong></label>
+              <input type="range" id="rangeNameX" min="-80" max="140" step="2" value="0" />
+            </div>
+            <div class="field-group">
+              <label for="rangeNameY">រំកិលឈ្មោះ (លើ ↕ ក្រោម)៖ <strong id="lblNameY">0px</strong></label>
+              <input type="range" id="rangeNameY" min="-45" max="45" step="1" value="0" />
+            </div>
+          </div>
+          <div style="margin-top:8px;">
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#334155;cursor:pointer;">
+              <input type="checkbox" id="chkNameBold" checked /> អក្សរដិត (Bold)
+            </label>
+          </div>
+        </div>
+
+        <div class="sig-name-style-box">
+          <div class="sig-card-title" style="margin-bottom:8px;">✒️ រចនាបថ និងទីតាំង «ហត្ថលេខា &amp; ឈ្មោះអ្នកធ្វើតារាង» (ប្រចាំខែ / ឆ្នាំ)</div>
+          <div class="control-row">
+            <div class="field-group">
+              <label for="selPrepNamePos">ទីតាំងឈ្មោះអ្នកធ្វើតារាង</label>
+              <select id="selPrepNamePos">
+                <option value="below">នៅខាងក្រោមហត្ថលេខា (ស្អាតមិនជាន់អក្សរ)</option>
+                <option value="beside">នៅខាងស្តាំហត្ថលេខា</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="rangePrepSigSize">ទំហំហត្ថលេខាអ្នកធ្វើតារាង៖ <strong id="lblPrepSigSize">48px</strong></label>
+              <input type="range" id="rangePrepSigSize" min="28" max="85" step="2" value="48" />
+            </div>
+            <div class="field-group">
+              <label for="rangePrepSigX">រំកិលហត្ថលេខា (ឆ្វេង ↔ ស្តាំ)៖ <strong id="lblPrepSigX">0px</strong></label>
+              <input type="range" id="rangePrepSigX" min="-60" max="60" step="2" value="0" />
+            </div>
+            <div class="field-group">
+              <label for="rangePrepSigY">រំកិលហត្ថលេខា (លើ ↕ ក្រោម)៖ <strong id="lblPrepSigY">0px</strong></label>
+              <input type="range" id="rangePrepSigY" min="-20" max="20" step="1" value="0" />
+            </div>
+            <div class="field-group">
+              <label for="rangePrepNameX">រំកិលឈ្មោះ (ឆ្វេង ↔ ស្តាំ)៖ <strong id="lblPrepNameX">0px</strong></label>
+              <input type="range" id="rangePrepNameX" min="-80" max="120" step="2" value="0" />
+            </div>
+            <div class="field-group">
+              <label for="rangePrepNameY">រំកិលឈ្មោះ (លើ ↕ ក្រោម)៖ <strong id="lblPrepNameY">0px</strong></label>
+              <input type="range" id="rangePrepNameY" min="-35" max="35" step="1" value="0" />
+            </div>
+          </div>
+        </div>
+
+        <div class="sig-live-preview-wrap">
+          <div class="sig-live-preview-header">
+            <span>👁️ មើលទីតាំងជាក់ស្តែង (ដូចលើក្រដាសបោះពុម្ព)</span>
+            <button type="button" class="btn btn-outline btn-sm" id="btnResetSigPositions">↺ កំណត់ទីតាំងដើម</button>
+          </div>
+          <div id="sigFooterLivePreview" class="sig-live-preview-stage"></div>
+        </div>
+      </div>
+
+      <div class="card" id="holidayManagerCard">
+        <h2 class="section-heading">📅 ប្រតិទិនថ្ងៃឈប់សម្រាកប្រចាំឆ្នាំ (ក្រសួង &amp; សាលា)</h2>
+        <p class="hint-text" style="margin-bottom:12px;">
+          ប្រព័ន្ធដកថ្ងៃអាទិត្យ និងបុណ្យជាតិផ្លូវការតាមអនុក្រឹត្យក្រសួងដោយស្វ័យប្រវត្តិ (ឆ្នាំ ២០២៥–២០២៧+)។ លោកអ្នកអាចបន្ថែមថ្ងៃឈប់សម្រាកពិសេស (ដូចជា វិស្សមកាល ឬកម្មវិធីសាលា) ឬដោះធីកបើសាលាបើកបង្រៀនជំនួស។
+        </p>
+        <div class="control-row" style="margin-bottom:12px;">
+          <div class="field-group">
+            <label for="holYear">មើលប្រតិទិនឆ្នាំ</label>
+            <input type="number" id="holYear" min="2020" max="2040" />
+          </div>
+          <div class="field-group">
+            <label for="holNewDate">បន្ថែមថ្ងៃឈប់សម្រាកថ្មី (កាលបរិច្ឆេទ)</label>
+            <input type="date" id="holNewDate" />
+          </div>
+          <div class="field-group" style="flex:1;min-width:220px;">
+            <label for="holNewName">ឈ្មោះថ្ងៃឈប់សម្រាក (ឧ. វិស្សមកាលតូច)</label>
+            <input type="text" id="holNewName" placeholder="ឧ. វិស្សមកាល / បុណ្យពិសេស..." />
+          </div>
+          <div class="field-group" style="justify-content:flex-end;">
+            <button type="button" class="btn btn-primary" id="btnAddCustomHoliday">+ បន្ថែមថ្ងៃឈប់</button>
+          </div>
+        </div>
+        <div id="holidayListWrap" class="holiday-list-wrap"></div>
+      </div>
+    </section>
+
+    <!-- TAB 8: BOOK COVER -->
+    <section id="tab-cover" class="tab-panel">
+      <div class="control-card no-print">
+        <div class="control-row">
+          <div class="field-group">
+            <label for="coverYear">ឆ្នាំ</label>
+            <input type="number" id="coverYear" min="2020" max="2040" />
+          </div>
+          <div class="field-group">
+            <label for="coverMonth">ប្រចាំខែ</label>
+            <select id="coverMonth"></select>
+          </div>
+          <div class="field-group">
+            <label for="coverScope">មុខសញ្ញាបញ្ជីវត្តមាន</label>
+            <select id="coverScope">
+              <option value="teachers">បញ្ជីវត្តមានគ្រូ (គ្រូបង្រៀន និងនាយករង)</option>
+              <option value="all">បញ្ជីវត្តមានបុគ្គលិកអប់រំ (ទាំងអស់)</option>
+              <option value="principal">បញ្ជីវត្តមាននាយកសាលា</option>
+              <option value="custom">វាយចំណងជើងផ្ទាល់ខ្លួន</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="coverAcademicYear">ឆ្នាំសិក្សា (ទុកទទេដើម្បីគណនាស្វ័យប្រវត្តិ)</label>
+            <input type="text" id="coverAcademicYear" placeholder="ឧ. ២០២៥ - ២០២៦" />
+          </div>
+        </div>
+
+        <div class="control-row" style="margin-top:10px;">
+          <div class="field-group">
+            <label for="coverMinistry">ក្រសួង</label>
+            <input type="text" id="coverMinistry" />
+          </div>
+          <div class="field-group">
+            <label for="coverDept">មន្ទីរអប់រំ</label>
+            <input type="text" id="coverDept" />
+          </div>
+          <div class="field-group">
+            <label for="coverOffice">ការិយាល័យអប់រំ</label>
+            <input type="text" id="coverOffice" />
+          </div>
+          <div class="field-group" id="coverCustomTitleWrap">
+            <label for="coverCustomTitle">ចំណងជើងក្របផ្ទាល់ខ្លួន (បើចង់ប្តូរ)</label>
+            <input type="text" id="coverCustomTitle" placeholder="ឧ. បញ្ជីវត្តមានគ្រូ ប្រចាំខែ {month}" />
+          </div>
+        </div>
+
+        <div class="control-actions" style="margin-top:12px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;">
+            <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#334155;">
+              ពណ៌ឈ្មោះសាលា៖ <input type="color" id="coverSchoolColor" value="#7030A0" style="width:36px;height:28px;border:1px solid #cbd5e1;border-radius:6px;cursor:pointer;" />
+            </label>
+            <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#334155;">
+              ពណ៌ចំណងជើង៖ <input type="color" id="coverTitleColor" value="#e11d48" style="width:36px;height:28px;border:1px solid #cbd5e1;border-radius:6px;cursor:pointer;" />
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:#334155;">
+              ភាពច្បាស់រូបសញ្ញា (Emblem)៖ <strong id="lblCoverEmblemOpacity">55%</strong>
+              <input type="range" id="coverEmblemOpacity" min="10" max="100" step="5" value="55" style="width:110px;accent-color:var(--primary);" />
+            </label>
+            <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#334155;">
+              ទីតាំងឆ្នាំសិក្សា៖
+              <select id="coverAcadPos" style="padding:4px 8px;border:1px solid #cbd5e1;border-radius:6px;font-family:var(--font-body);font-size:12.5px;">
+                <option value="bottom">នៅខាងក្រោមចំណងជើង (បាតក្រោម)</option>
+                <option value="top">នៅខាងលើឈ្មោះសាលា</option>
+              </select>
+            </label>
+            <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#334155;">
+              ទម្រង់ឆ្នាំសិក្សា៖
+              <select id="coverAcadStyle" style="padding:4px 8px;border:1px solid #cbd5e1;border-radius:6px;font-family:var(--font-body);font-size:12.5px;">
+                <option value="pill">របារខ្សែបូ (ខៀវ-មាស)</option>
+                <option value="plain">អក្សរមូលស៊ុមសស្អាត (គ្មានរបារ)</option>
+              </select>
+            </label>
+            <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#334155;cursor:pointer;">
+              <input type="checkbox" id="coverShowYear" /> បង្ហាញឆ្នាំនៅខាងក្រោម
+            </label>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-outline btn-sm" id="btnResetCover">↺ កំណត់ក្របដើម</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btnPrintCover">🖨️ បោះពុម្ពក្របសៀវភៅ</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="coverSheet" class="official-sheet cover-sheet-host"></div>
+    </section>
+    </main>
+
+    <!-- Right Quick Actions Panel (Hidden on Print) -->
+    <div class="right-actions-col no-print">
+      <aside class="right-actions-panel" aria-label="ឧបករណ៍បោះពុម្ព និងបម្រុងទុក">
+        <div class="sidebar-header">
+          <span class="sidebar-kicker">⚡ ឧបករណ៍រហ័ស</span>
+          <span class="offline-pill" title="ទិន្នន័យរក្សាទុកក្នុងម៉ាស៊ីនផ្ទាល់ ដោយមិនប្រើអ៊ីនធឺណិត">● Offline Ready</span>
+        </div>
+        <div class="right-actions-list">
+          <button type="button" class="action-card-btn is-primary" id="btnPrint">
+            <span class="action-card-icon" aria-hidden="true">🖨️</span>
+            <span class="action-card-label">បោះពុម្ព / PDF</span>
+          </button>
+          <button type="button" class="action-card-btn is-emerald" id="btnExportXlsx" title="ទាញយកជាឯកសារ Excel (.xlsx) គ្រប់តារាង">
+            <span class="action-card-icon" aria-hidden="true">📥</span>
+            <span class="action-card-label">នាំចេញ Excel (.xlsx)</span>
+          </button>
+          <button type="button" class="action-card-btn is-purple" id="btnExportJson" title="រក្សាទុកសំណៅទិន្នន័យ (Backup JSON)">
+            <span class="action-card-icon" aria-hidden="true">💾</span>
+            <span class="action-card-label">បម្រុងទុក (JSON)</span>
+          </button>
+          <label class="action-card-btn is-amber file-label" title="ស្ដារទិន្នន័យពីឯកសារ JSON">
+            <span class="action-card-icon" aria-hidden="true">📂</span>
+            <span class="action-card-label">បញ្ចូល JSON</span>
+            <input type="file" id="inputImportJson" accept=".json" hidden />
+          </label>
+        </div>
+      </aside>
+
+      <aside class="right-actions-panel right-back-panel" aria-label="ត្រឡប់ទៅប្រព័ន្ធគ្រប់គ្រងសាលារៀន">
+        <button type="button" class="action-card-btn is-teal" id="btnBackToSchoolSys" title="ត្រឡប់ទៅប្រព័ន្ធគ្រប់គ្រងពិន្ទុ និងសាលារៀន">
+          <span class="action-card-icon" aria-hidden="true">🏫</span>
+          <span class="action-card-label">ត្រឡប់ទៅ ប្រព័ន្ធគ្រប់គ្រងសាលារៀន</span>
+        </button>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast no-print hidden"></div>
+
+  <script src="xlsx_export.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

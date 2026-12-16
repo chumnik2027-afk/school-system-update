@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ប្រព័ន្ធគ្រប់គ្រងពិន្ទុបឋមសិក្សា ២០២៦–២០២៧ (Offline)</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar no-print" id="sidebar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3L2 8l10 5 10-5-10-5z"/>
+            <path d="M6 10.5v5.5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5"/>
+            <path d="M22 10v5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">គ្រប់គ្រងពិន្ទុបឋម</div>
+          <div class="brand-sub" id="sidebarSchoolName">សាលាបឋមសិក្សា</div>
+        </div>
+      </div>
+
+      <div class="year-selector-box">
+        <label for="activeYearSelect">ឆ្នាំសិក្សា</label>
+        <select id="activeYearSelect"></select>
+      </div>
+
+      <nav class="nav-menu" id="navMenu">
+        <button class="nav-item nav-pillar-home active" data-pillar="home">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          <div>
+            <div class="nav-main-label">ទំព័រដើម (ជ្រើសរើសផ្នែក)</div>
+          </div>
+        </button>
+
+        <button class="nav-item nav-pillar-big nav-pillar-school" data-pillar="school">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 21h18"/>
+            <path d="M5 21V7l7-4 7 4v14"/>
+            <path d="M9 21v-6h6v6"/>
+            <path d="M9 10h.01M15 10h.01"/>
+          </svg>
+          <div>
+            <div class="nav-main-label">១. កិច្ចការសាលារៀន</div>
+            <div class="nav-sub-label">ថ្នាក់រៀន • មុខវិជ្ជា • ការកំណត់</div>
+          </div>
+        </button>
+
+        <button class="nav-item nav-pillar-big nav-pillar-teacher" data-pillar="teacher">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M16 11l2 2 4-4"/>
+          </svg>
+          <div>
+            <div class="nav-main-label">២. កិច្ចការគ្រូបង្រៀន</div>
+            <div class="nav-sub-label">សិស្ស • ពិន្ទុ • ចំណាត់ថ្នាក់</div>
+          </div>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="offline-pill">
+          <span class="dot-green"></span>
+          <span>Offline 100% (មិនប្រើ Internet)</span>
+        </div>
+        <button type="button" class="btn-sidebar-theme" id="sidebarThemeBtn" title="ជ្រើសរើសផ្ទៃក្រេឌៀនរបារខាងឆ្វេង (២៤ ម៉ូត)">
+          🎨 ដូរពណ៌របារខាងឆ្វេង (២៤ ម៉ូត)
+        </button>
+        <button class="btn btn-gradient-backup btn-sm full-width" id="quickBackupBtn">
+          ទាញយក Backup (.json)
+        </button>
+        <div class="author-credit">
+          <button type="button" class="author-avatar-btn" id="sidebarAuthorAvatarBtn" title="ចុចដើម្បីដាក់ ឬប្ដូររូបថត">
+            <img id="sidebarAuthorImg" class="hidden" alt="រូបថតអ្នករៀបរៀង" />
+            <span id="sidebarAuthorPlaceholder" class="avatar-placeholder">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+            </span>
+          </button>
+          <div class="author-credit-text">
+            <div class="author-credit-label">រៀបរៀងដោយ៖</div>
+            <div class="author-credit-name" id="sidebarAuthorName">លោកគ្រូ ណាន់ សុខហេង</div>
+            <div class="author-credit-role" id="sidebarAuthorRole">នាយករង សាលាបឋមសិក្សា ជំនីក</div>
+            <button type="button" class="author-photo-link" id="sidebarUploadPhotoLink">📷 ដាក់/ប្ដូររូបថត</button>
+          </div>
+          <input type="file" id="authorPhotoQuickInput" accept="image/*" style="display:none;" />
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <header class="topbar no-print">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" title="ម៉ឺនុយ">☰</button>
+          <div class="topbar-title-accent" aria-hidden="true"></div>
+          <div class="topbar-title-box">
+            <h1 class="page-title" id="pageTitle">ផ្ទាំងគ្រប់គ្រង</h1>
+            <div class="page-subtitle" id="pageSubtitle">ឆ្នាំសិក្សា ២០២៦–២០២៧</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="save-status" id="saveStatus">រក្សាទុកអូតូរួចរាល់</span>
+          <button class="btn btn-secondary btn-sm topbar-update-btn" id="topbarUpdateBtn" title="ពិនិត្យ និងអាប់ដេតកម្មវិធី">🔄 v2.2.0</button>
+          <label class="topbar-font-pill" title="ប្ដូរម៉ូតអក្សរចំណងជើងខាងលើ (Font)">
+            <span>🔤</span>
+            <select id="topbarFontSel" aria-label="ជ្រើសរើស Font ចំណងជើង">
+              <option value="inherit">Font លំនាំដើម (ប្រព័ន្ធ)</option>
+              <option value="'Khmer OS Muol Light', 'Moul', serif">អក្សរមូល (Khmer OS Muol Light)</option>
+              <option value="'Khmer OS Moul Pali', 'Moul', serif">អក្សរមូលបាលី (Moul Pali)</option>
+              <option value="'Khmer OS Battambang', 'Battambang', sans-serif">បាត់ដំបង (Battambang)</option>
+              <option value="'Khmer OS Siemreap', 'Siemreap', sans-serif">សៀមរាប (Siemreap)</option>
+              <option value="'Khmer OS Content', 'Kantumruy Pro', sans-serif">ខន់ធិន (Content)</option>
+              <option value="'Khmer OS Metal Chrieng', serif">ម៉ូតឆៀង (Metal Chrieng)</option>
+              <option value="'Khmer OS Freehand', cursive">អក្សរដៃ (Freehand)</option>
+              <option value="'Khmer OS Fasthand', cursive">អក្សររហ័ស (Fasthand)</option>
+              <option value="'Khmer OS Bokor', serif">បូកគោ (Bokor)</option>
+              <option value="'Kantumruy Pro', 'Hanuman', sans-serif">ទំនើប (Kantumruy Pro)</option>
+              <option value="'Dangrek', 'Khmer OS Muol Light', serif">ដងរែក (Dangrek)</option>
+            </select>
+          </label>
+          <button class="btn btn-secondary btn-sm" id="topbarThemeBtn" title="ជ្រើសរើសពណ៌ផ្ទៃក្រេឌៀនខាងក្រោយ (២០ ម៉ូត)">🎨 ផ្ទៃខាងក្រោយ</button>
+          <button class="btn btn-secondary btn-sm" id="topbarBackupBtn">រក្សាទុកទិន្នន័យ (Backup)</button>
+        </div>
+      </header>
+
+      <main class="content-area" id="mainContent">
+        <!-- Rendered dynamically by js/app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Root -->
+  <div class="modal-backdrop no-print hidden" id="modalBackdrop">
+    <div class="modal-card" id="modalCard">
+      <div class="modal-header">
+        <h3 id="modalTitle">ចំណងជើង</h3>
+        <button class="icon-btn" id="modalCloseBtn" aria-label="បិទ">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <!-- Print Area (Shown only when printing) -->
+  <div id="printRoot" class="print-only"></div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container no-print"></div>
+
+  <!-- Offline License Activation Gate -->
+  <div id="licenseGate" class="license-gate no-print hidden">
+    <div class="license-modal">
+      <div class="license-modal-header">
+        <img src="attendance/cover_emblem.png" alt="Logo" class="license-logo" onerror="this.style.display='none'" />
+        <div>
+          <h2 class="license-title">ការបើកសិទ្ធិប្រើប្រាស់កម្មវិធី (Activation)</h2>
+          <p class="license-subtitle">ប្រព័ន្ធគ្រប់គ្រងសាលាបឋមសិក្សា • រៀបរៀងដោយ៖ <strong>លោកគ្រូ ណាន់ សុខហេង</strong></p>
+        </div>
+      </div>
+
+      <div class="device-box">
+        <div class="device-label">លេខសម្គាល់ម៉ាស៊ីនរបស់អ្នក (Device ID) — សូមផ្ញើលេខនេះទៅអ្នកផលិតដើម្បីទទួលកូដ៖</div>
+        <div class="device-row">
+          <code id="gateDeviceId" class="device-code">NSK-0000-0000</code>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnCopyDeviceId">📋 ចម្លងលេខម៉ាស៊ីន</button>
+        </div>
+      </div>
+
+      <form id="licenseForm" class="license-form">
+        <div class="field">
+          <label for="gateSchoolName">ឈ្មោះសាលា (ត្រូវសរសេរឱ្យដូចគ្នានឹងពេលស្នើសុំកូដ) *</label>
+          <input type="text" id="gateSchoolName" required placeholder="ឧ. សាលាបឋមសិក្សា ជំនីក" />
+        </div>
+        <div class="field">
+          <label for="gateLicenseKey">លេខកូដ License Key *</label>
+          <input type="text" id="gateLicenseKey" required placeholder="ឧ. LIFE-XXXX-XXXX-XXXX ឬ D20271202-XXXX-XXXX-XXXX" style="font-family:Consolas,monospace;text-transform:uppercase;" />
+        </div>
+        <div id="gateError" class="gate-error hidden"></div>
+        <div class="license-actions">
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:10px;">🔓 បើកសិទ្ធិប្រើប្រាស់ (Activate)</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Offline Scripts (No ES Modules so file:// works seamlessly forever) -->
+  <script src="js/author_photo.js"></script>
+  <script src="js/defaults.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/calc.js"></script>
+  <script src="js/csv.js"></script>
+  <script src="js/license.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

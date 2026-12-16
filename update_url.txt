@@ -1,0 +1,4 @@
+# ដាក់តំណភ្ជាប់ GitHub / URL នៃ version.json នៅបន្ទាត់ខាងក្រោម (បើបងចង់ឱ្យភ្ញៀវ Update តាម Internet ពេលមាន Wi-Fi)
+# ឧទាហរណ៍៖ https://username.github.io/school-score-update/version.json
+# ក្នុង version.json ត្រូវមាន: {"version":"2.2.0","zipUrl":"https://username.github.io/school-score-update/System_School_Update.zip"}
+UPDATE_VERSION_URL=
