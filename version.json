@@ -1,6 +1,6 @@
-﻿{
-    "version":  "2.3.0",
+{
+    "version":  "2.3.1",
     "releaseDate":  "2026-12-23",
-    "notes":  "កំណែថ្មី v2.3.0៖ បន្ថែមក្របកម្មវិធី ៨ ម៉ូត, តារាងវេនសម្អាត Studio ៣ ជួរឈរ (បង្ហាញឈ្មោះពេញ), បញ្ចូលពិន្ទុលេខខ្មែរ/កំណត់ត្រឹម១០, Export រូបភាពកម្រិតច្បាស់ PNG គ្រប់ឯកសារ, ចាក់សោ Admin និងកែព័ត៌មានគ្រូប្រចាំថ្នាក់",
+    "notes":  "កំណែថ្មី v2.3.1៖ បន្ថែមប៊ូតុង «លុបសិស្សទាំងអស់», គាំទ្រការនាំចូល File Excel (.xlsx) និង Copy-Paste ពី Excel ដោយផ្ទាល់ (គ្មានអក្សរខូច)",
     "zipUrl":  "https://github.com/chumnik2027-afk/school-system-update/releases/latest/download/System_School_Update.zip"
 }
