@@ -1,6 +1,6 @@
 {
-    "version":  "2.3.1",
-    "releaseDate":  "2026-12-23",
-    "notes":  "កំណែថ្មី v2.3.1៖ បន្ថែមប៊ូតុង «លុបសិស្សទាំងអស់», គាំទ្រការនាំចូល File Excel (.xlsx) និង Copy-Paste ពី Excel ដោយផ្ទាល់ (គ្មានអក្សរខូច)",
+    "version":  "2.6.6",
+    "releaseDate":  "2026-12-28",
+    "notes":  "កំណែថ្មី v2.6.6៖ បន្ថែមប្រអប់គ្រីសជ្រើសរើសបង្ហាញ ឬលាក់ «ក្បាលឯកសារ (មន្ទីរ/ព្រះរាជាណាចក្រ/ចំណងជើង)» និង «ជួរក្បាលតារាង (ល.រ/ថ្ងៃ ១–៣១)» នៅទំព័រទី ២+ ពេល Save PDF ឬ Print A4",
     "zipUrl":  "https://github.com/chumnik2027-afk/school-system-update/releases/latest/download/System_School_Update.zip"
 }
